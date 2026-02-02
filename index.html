@@ -1,0 +1,76 @@
+<script>
+  function sayYes() {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        text-align:center;
+        padding:20px;
+        font-family:'Segoe UI', Tahoma, sans-serif;
+      ">
+        <div style="
+          background:white;
+          padding:40px;
+          border-radius:20px;
+          box-shadow:0 20px 40px rgba(0,0,0,0.2);
+          max-width:420px;
+        ">
+          <h1 style="color:#ff4d6d;">💘 It’s a Date! 💘</h1>
+
+          <p style="font-size:1.1rem;color:#444;">
+            I’m so excited to be your Valentine ❤️
+          </p>
+
+          <hr style="margin:20px 0;">
+
+          <p style="font-size:1.05rem;">
+            <strong>📅 When:</strong><br>
+            Saturday, February 14 at 7:30
+          </p>
+
+          <p style="font-size:1.05rem;">
+            <strong>📍 Where:</strong><br>
+            A surprise with your boyfriend 😉
+          </p>
+
+          <p style="font-size:1.05rem;">
+            <strong>👗 Attire:</strong><br>
+            Dress to impress ✨
+          </p>
+
+          <p style="margin-top:25px;color:#ff4d6d;font-weight:bold;">
+            I can’t wait ❤️
+          </p>
+        </div>
+      </div>
+    `;
+    startHearts();
+  }
+
+  function moveNo() {
+    const noBtn = document.getElementById("no");
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  function startHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.innerHTML = "❤️";
+      heart.style.position = "fixed";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.bottom = "0px";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+      heart.style.animation = "float 5s linear infinite";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }, 300);
+  }
+</script>
